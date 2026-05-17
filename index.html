@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#1a1a1a" />
+<meta name="description" content="Manual YAML Profissional — Configuração moderna para Full Stack, AI e DevOps. Um guia prático em português europeu, escrito por um engenheiro com mais de duas décadas de experiência." />
+<meta name="author" content="Pedro Vieira Pinto" />
+<meta property="og:title" content="Manual YAML Profissional" />
+<meta property="og:description" content="Configuração moderna para Full Stack, AI e DevOps. PT-PT. 28 capítulos." />
+<meta property="og:type" content="article" />
+<title>Manual YAML Profissional · Pedro Vieira Pinto</title>
+
+<!-- Tipografia: serif editorial + sans humanista + monospace técnico -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   Manual YAML Profissional — stylesheet editorial
+   ========================================================= */
+
+:root {
+  /* Paleta — warm editorial */
+  --ink:        #1a1a1a;
+  --graphite:   #2e2b28;
+  --slate:      #5f5749;
+  --muted:      #8a8275;
+  --paper:      #faf7f1;
+  --cream:      #f4efe5;
+  --panel:      #ede6d6;
+  --rule:       #c7bfb1;
+  --bordeaux:   #6b1f2a;
+  --bordeaux-2: #8a2934;
+  --gold:       #b08d57;
+  --code-bg:    #2b2825;
+  --code-fg:    #e8e2d4;
+  --code-key:   #c8a96a;
+  --code-str:   #a8b39c;
+  --code-com:   #7a766c;
+  --caution:    #8a4b1f;
+
+  /* Tipografia */
+  --serif:      'Fraunces', Georgia, 'Iowan Old Style', serif;
+  --sans:       'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono:       'JetBrains Mono', 'SF Mono', Consolas, Menlo, monospace;
+
+  /* Layout */
+  --measure:    72ch;
+  --gap:        clamp(1.2rem, 2vw, 2rem);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.7;
+  font-feature-settings: "kern", "liga", "calt";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ----------- Cover (hero) ----------- */
+.cover {
+  min-height: 92vh;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 6vw, 6rem);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(176,141,87,0.10), transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgba(107,31,42,0.08), transparent 60%),
+    var(--paper);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.cover::before {
+  content: "";
+  position: absolute; inset: 1.5rem;
+  border: 1px solid var(--gold);
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.cover-top { display: flex; justify-content: space-between; align-items: flex-start; font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--slate); }
+.cover-top .stamp { border: 1px solid var(--gold); padding: 0.4rem 0.9rem; border-radius: 2px; color: var(--bordeaux); font-weight: 600; }
+
+.cover-middle { display: flex; flex-direction: column; gap: 1rem; }
+.cover-eyebrow { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.cover-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-variation-settings: "opsz" 144;
+  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0;
+}
+.cover-title em { font-style: italic; font-weight: 500; color: var(--bordeaux); }
+.cover-subtitle {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  color: var(--slate);
+  max-width: 38ch;
+  line-height: 1.4;
+  margin: 0.5rem 0 0;
+}
+.cover-rule { width: 6rem; height: 2px; background: var(--bordeaux); margin: 2rem 0; }
+
+.cover-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem 2rem; font-size: 0.82rem; max-width: 800px; }
+.cover-meta dt { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+.cover-meta dd { margin: 0; font-family: var(--serif); font-size: 1rem; color: var(--graphite); }
+
+.cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
+.cover-bottom-left { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--slate); }
+.cover-bottom-right a { color: var(--bordeaux); text-decoration: none; font-family: var(--mono); font-size: 0.8rem; border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
+.cover-bottom-right a:hover { color: var(--ink); border-bottom-color: var(--bordeaux); }
+
+/* ----------- Main column ----------- */
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.2rem, 4vw, 2rem) 6rem;
+}
+
+/* ----------- Tipografia do corpo ----------- */
+main p {
+  margin: 0 0 1.1em;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h2.chapter-heading {
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-variation-settings: "opsz" 96;
+  margin: 5rem 0 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  position: relative;
+}
+h2.chapter-heading::before {
+  content: "";
+  position: absolute; top: -1px; left: 0;
+  width: 4rem; height: 2px; background: var(--bordeaux);
+}
+h2.chapter-heading.special {
+  font-style: italic;
+  color: var(--bordeaux);
+  font-weight: 500;
+}
+h2.chapter-heading.special::before { background: var(--gold); }
+
+h2.part-heading {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.4vw, 1.7rem);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--bordeaux);
+  margin: 4rem 0 2rem;
+  text-align: center;
+  letter-spacing: 0.04em;
+  position: relative;
+}
+h2.part-heading::before, h2.part-heading::after {
+  content: "";
+  display: inline-block;
+  width: 3rem; height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin: 0 1rem;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.4rem);
+  font-weight: 600;
+  color: var(--graphite);
+  margin: 2.2rem 0 0.6rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--bordeaux);
+  margin: 1.6rem 0 0.4rem;
+  font-style: italic;
+}
+h4.sub-numbered { font-style: normal; }
+
+/* ----------- Links ----------- */
+main a {
+  color: var(--bordeaux);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(107,31,42,0.3);
+  transition: border-color 0.2s, color 0.2s;
+}
+main a:hover { color: var(--ink); border-bottom-color: var(--bordeaux); }
+
+/* ----------- Strong / em ----------- */
+main strong { font-weight: 600; color: var(--ink); }
+main em { font-style: italic; }
+
+/* ----------- Listas ----------- */
+main ul, main ol {
+  padding-left: 1.5rem;
+  margin: 0.8rem 0 1.3rem;
+}
+main ul li, main ol li { margin-bottom: 0.5rem; }
+main ul li p, main ol li p { margin: 0 0 0.4em; text-align: left; }
+main ul { list-style: none; padding-left: 0; }
+main ul > li { position: relative; padding-left: 1.5rem; }
+main ul > li::before {
+  content: "—";
+  position: absolute; left: 0;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ----------- Índice (TOC) ----------- */
+nav.toc {
+  margin: 2rem 0 4rem;
+  background: var(--cream);
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.2rem, 3vw, 2.5rem);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--bordeaux);
+}
+.toc-part { margin-bottom: 1.8rem; }
+.toc-part:last-child { margin-bottom: 0; }
+.toc-part-title {
+  font-family: var(--serif); font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--bordeaux);
+  margin: 0 0 0.6rem;
+  letter-spacing: 0.02em;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px dotted var(--rule);
+}
+.toc-chapters {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  counter-reset: none;
+}
+.toc-chapters li {
+  margin: 0;
+  padding: 0.3rem 0;
+  border-bottom: 1px dotted rgba(199,191,177,0.5);
+}
+.toc-chapters li:last-child { border-bottom: none; }
+.toc-chapters li a {
+  display: flex; justify-content: space-between;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  color: var(--graphite);
+  text-decoration: none;
+  border: none;
+  padding: 0.15rem 0;
+}
+.toc-chapters li a:hover { color: var(--bordeaux); }
+
+/* ----------- Blocos de código ----------- */
+pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1.2rem 1.4rem;
+  margin: 1.5rem -0.8rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  border-left: 3px solid var(--gold);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  white-space: pre;
+  tab-size: 2;
+  position: relative;
+}
+pre code { font-family: inherit; color: inherit; background: none; padding: 0; }
+pre::before {
+  content: "yaml";
+  position: absolute;
+  top: 0.4rem; right: 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--code-com);
+}
+
+/* Código inline */
+:not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--panel);
+  color: var(--bordeaux);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+}
+
+/* ----------- Callouts ----------- */
+aside.callout {
+  background: var(--cream);
+  border-left: 4px solid var(--bordeaux);
+  padding: 1.1rem 1.4rem;
+  margin: 1.8rem -0.4rem;
+  border-radius: 0 3px 3px 0;
+}
+aside.callout .callout-label {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bordeaux);
+  margin: 0 0 0.5rem;
+  text-align: left;
+}
+aside.callout p {
+  margin: 0 0 0.5em;
+  font-size: 0.95rem;
+  color: var(--graphite);
+}
+aside.callout p:last-child { margin-bottom: 0; }
+
+/* ----------- Tabelas (excluindo TOC) ----------- */
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+main table th, main table td {
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+main table th {
+  background: var(--cream);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bordeaux);
+}
+main table tr:last-child td { border-bottom: none; }
+main table tr:nth-child(even) td { background: rgba(244,239,229,0.4); }
+main table p { margin: 0; text-align: left; }
+
+/* ----------- Footer ----------- */
+footer.colophon {
+  max-width: var(--measure);
+  margin: 4rem auto 2rem;
+  padding: 3rem clamp(1.2rem, 4vw, 2rem) 2rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+footer.colophon p { margin: 0.4rem 0; }
+footer.colophon .signature {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--graphite);
+  margin-bottom: 0.5rem;
+}
+footer.colophon a { color: var(--bordeaux); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 1px; }
+footer.colophon a:hover { color: var(--ink); }
+
+/* ----------- Reading progress bar ----------- */
+.progress {
+  position: fixed; top: 0; left: 0;
+  height: 2px;
+  background: var(--bordeaux);
+  z-index: 100;
+  transition: width 0.05s linear;
+}
+
+/* ----------- Back to top ----------- */
+.to-top {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  width: 2.6rem; height: 2.6rem;
+  background: var(--ink); color: var(--paper);
+  border: none; border-radius: 50%;
+  font-size: 1.2rem; cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+.to-top.visible { opacity: 1; pointer-events: auto; }
+.to-top:hover { background: var(--bordeaux); }
+
+/* ----------- Responsive ----------- */
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  main { padding: 2rem 1.2rem 4rem; }
+  pre { margin: 1rem -1.2rem; border-radius: 0; padding: 1rem 1.2rem; font-size: 0.78rem; }
+  aside.callout { margin: 1.5rem -1.2rem; border-radius: 0; }
+  .cover::before { inset: 0.8rem; }
+  h2.part-heading::before, h2.part-heading::after { width: 1.5rem; }
+  .toc-chapters li a { font-size: 0.85rem; }
+}
+
+/* ----------- Print ----------- */
+@media print {
+  body { background: white; color: black; font-size: 11pt; }
+  .cover { min-height: auto; page-break-after: always; }
+  .cover::before { display: none; }
+  pre { background: #f5f5f5; color: black; border: 1px solid #ccc; page-break-inside: avoid; }
+  pre::before { display: none; }
+  aside.callout { background: #f9f5ee; border: 1px solid #999; page-break-inside: avoid; }
+  h2.chapter-heading { page-break-before: always; }
+  .progress, .to-top { display: none; }
+  nav.toc { background: white; border: 1px solid #999; }
+  a { color: inherit; border: none !important; }
+}
+
+/* ----------- Selection ----------- */
+::selection { background: var(--bordeaux); color: var(--paper); }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ================ COVER ================ -->
+<header class="cover">
+  <div class="cover-top">
+    <span>Pedro Vieira Pinto · Lisboa</span>
+    <span class="stamp">Edição 2026</span>
+  </div>
+
+  <div class="cover-middle">
+    <span class="cover-eyebrow">Manual Técnico</span>
+    <h1 class="cover-title">YAML<br><em>Profissional</em></h1>
+    <p class="cover-subtitle">Configuração moderna para Full Stack, AI e DevOps. Vinte e oito capítulos, escritos em português europeu, à medida da prática.</p>
+    <div class="cover-rule"></div>
+    <dl class="cover-meta">
+      <div><dt>Autor</dt><dd>Pedro Vieira Pinto</dd></div>
+      <div><dt>Edição</dt><dd>v1.0 · Maio 2026</dd></div>
+      <div><dt>Língua</dt><dd>Português (PT-PT)</dd></div>
+      <div><dt>Páginas</dt><dd>120+ · 28 capítulos</dd></div>
+    </dl>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-bottom-left">Manual de referência</div>
+    <div class="cover-bottom-right">
+      <a href="https://github.com/pedropdvp/manual_YAML" target="_blank" rel="noopener">github.com/pedropdvp/manual_YAML</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================ MAIN ================ -->
+<main id="content">
+
+
+
+
+
+<h2 class="chapter-heading special" id="prefacio">Prefácio</h2>
+<p>Há dois grupos no terreno: quem escreve YAML todos os dias sem
+pensar, e quem perde horas porque um espaço fora do sítio rebentou o
+pipeline. Este manual é para passar do segundo grupo para o
+primeiro.</p>
+<p>Trabalho com configuração há mais de duas décadas. Vi ficheiros INI,
+properties files de Java, XML interminável, JSON espalhado por toda a
+parte. YAML ganhou porque consegue ser três coisas ao mesmo tempo:
+legível para humanos, suficientemente expressivo para descrever
+infraestruturas complexas, e simples o suficiente para ser editado em
+qualquer editor de texto. Esse equilíbrio não é acidental.</p>
+<p>Mas YAML é traiçoeiro. A sintaxe parece trivial. Não é. O problema do
+Noruega, a coerção implícita de tipos, a indentação inconsistente, as
+âncoras mal usadas, os secrets em texto-claro — qualquer um destes erros
+já parou produção em empresas a sério.</p>
+<p>Este manual cobre o que precisas de saber para escrever YAML como
+profissional: a especificação propriamente dita, as armadilhas da
+linguagem, e os padrões usados em Docker, Kubernetes, GitHub Actions,
+CI/CD, configuração de aplicações AI e MCP servers. Não é exaustivo — é
+prático. Cada capítulo termina onde a prática real começa.</p>
+<aside class="callout"><p class="callout-label">Como ler este manual</p><p>Lê a Parte 1 do início ao fim. As outras consultam-se à medida da
+necessidade. Os blocos de código estão prontos a copiar; os "Aviso"
+assinalam erros reais que já vi rebentar sistemas em produção.</p></aside>
+<h2 class="chapter-heading special" id="indice">Índice</h2><nav class="toc"><div class="toc-part"><h3 class="toc-part-title">Parte 1 — Fundamentos</h3><ol class="toc-chapters"><li><a href="#cap-1">1. O que é YAML e porquê</a></li><li><a href="#cap-2">2. Sintaxe e indentação</a></li><li><a href="#cap-3">3. Tipos de dados (escalares)</a></li><li><a href="#cap-4">4. Coleções: listas e mapas</a></li><li><a href="#cap-5">5. Strings multi-linha</a></li><li><a href="#cap-6">6. Âncoras, aliases e merge keys</a></li><li><a href="#cap-7">7. Tags e tipos explícitos</a></li><li><a href="#cap-8">8. Múltiplos documentos por ficheiro</a></li><li><a href="#cap-9">9. YAML 1.1 vs YAML 1.2</a></li></ol></div><div class="toc-part"><h3 class="toc-part-title">Parte 2 — Armadilhas e debugging</h3><ol class="toc-chapters"><li><a href="#cap-10">10. O problema do Noruega e a coerção de tipos</a></li><li><a href="#cap-11">11. Indentação: tabs, espaços e BOMs</a></li><li><a href="#cap-12">12. Strings ambíguas e quoting defensivo</a></li><li><a href="#cap-13">13. Linters e validação por schema</a></li></ol></div><div class="toc-part"><h3 class="toc-part-title">Parte 3 — DevOps e infraestrutura</h3><ol class="toc-chapters"><li><a href="#cap-14">14. Docker Compose</a></li><li><a href="#cap-15">15. Kubernetes manifests</a></li><li><a href="#cap-16">16. Helm e templating</a></li><li><a href="#cap-17">17. GitHub Actions</a></li><li><a href="#cap-18">18. GitLab CI</a></li><li><a href="#cap-19">19. Vercel e plataformas serverless</a></li></ol></div><div class="toc-part"><h3 class="toc-part-title">Parte 4 — AI, agentes e MCP</h3><ol class="toc-chapters"><li><a href="#cap-20">20. Claude Code e AGENTS.md</a></li><li><a href="#cap-21">21. MCP servers (config)</a></li><li><a href="#cap-22">22. Prompts estruturados</a></li><li><a href="#cap-23">23. Pipelines RAG</a></li><li><a href="#cap-24">24. Multi-agent orchestration</a></li></ol></div><div class="toc-part"><h3 class="toc-part-title">Parte 5 — Produção</h3><ol class="toc-chapters"><li><a href="#cap-25">25. Secrets e variáveis de ambiente</a></li><li><a href="#cap-26">26. Separação de ambientes</a></li><li><a href="#cap-27">27. Boas práticas de revisão</a></li><li><a href="#cap-28">28. Cheatsheet final</a></li></ol></div></nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2 class="chapter-heading" id="cap-1">1. O que é YAML e porquê</h2>
+<p>YAML significa "YAML Ain’t Markup Language". É um acrónimo recursivo,
+à boa maneira hacker, e diz já muito: YAML não é uma linguagem de
+marcação como HTML ou XML. É uma linguagem de serialização de dados — um
+formato neutro para representar estruturas (mapas, listas, escalares) de
+forma textual e legível.</p>
+<p>A versão original é de 2001, criada por Clark Evans, Ingy döt Net e
+Oren Ben-Kiki. A versão actualmente recomendada é a YAML 1.2 (2009,
+revisão de 2021). A diferença entre 1.1 e 1.2 não é cosmética: muda o
+comportamento de booleanos, octais e outros detalhes que ainda hoje
+partem ficheiros.</p>
+<h3>Para que serve, na prática</h3>
+<ul>
+<li><p>Configuração de aplicações (Spring, Django, Rails, qualquer
+framework moderno suporta YAML)</p></li>
+<li><p>Definição de infraestrutura: Docker Compose, Kubernetes,
+Terraform output, Ansible playbooks</p></li>
+<li><p>Pipelines CI/CD: GitHub Actions, GitLab CI, CircleCI, Drone, Argo
+Workflows</p></li>
+<li><p>Manifests de cloud: Helm charts, Serverless Framework, Vercel,
+Netlify, Fly.io</p></li>
+<li><p>Dados estruturados em ML/AI: configs de modelos, pipelines
+MLflow, DVC, ZenML</p></li>
+<li><p>Configuração de agentes AI: Claude Code, MCP servers, frameworks
+de agentes (LangGraph, CrewAI)</p></li>
+</ul>
+<h3>Porquê YAML e não JSON</h3>
+<p>Pergunta legítima. JSON também serializa dados, é universal, todos os
+parsers o suportam. A resposta tem três partes.</p>
+<p>Primeiro, JSON não foi pensado para humanos editarem. Não permite
+comentários (lemma-se nisso), exige aspas em todas as chaves, exige
+vírgulas, exige chavetas. Para um ficheiro de 200 linhas de
+configuração, é ruído visual a mais.</p>
+<p>Segundo, YAML é um superset de JSON. Qualquer JSON válido é YAML
+válido (com pequenas excepções relacionadas com YAML 1.1 vs 1.2). Isto
+significa que ferramentas que esperam YAML aceitam JSON embebido sem
+problema — útil para incluir blocos densos.</p>
+<p>Terceiro, YAML tem features que JSON não tem: comentários, âncoras e
+aliases (reutilização interna), múltiplos documentos por ficheiro,
+strings multi-linha legíveis, e tags para tipos personalizados.</p>
+<aside class="callout"><p class="callout-label">Quando preferir JSON</p><p>Quando o ficheiro for gerado por máquina e consumido por máquina
+(APIs, payloads de tráfego). Quando precisares de garantia absoluta de
+que zero ambiguidade existe. Quando a equipa não dominar YAML — o custo
+de um YAML mal indentado pode ser maior que o ganho de
+legibilidade.</p></aside>
+<h2 class="chapter-heading" id="cap-2">2. Sintaxe e indentação</h2>
+<p>A regra mais importante de YAML é a indentação. Não há chavetas para
+delimitar blocos. A hierarquia é dada exclusivamente pelos espaços no
+início de cada linha.</p>
+<h3>Regras fundamentais</h3>
+<ul>
+<li><p>Usa-se sempre espaços. Nunca tabs. Os parsers rejeitam tabs
+(alguns silenciosamente, outros com erro).</p></li>
+<li><p>A convenção é 2 espaços por nível. Podes usar 4, mas mantém
+consistência dentro do ficheiro.</p></li>
+<li><p>A indentação relativa importa. Um nó é filho de outro se estiver
+indentado mais do que ele.</p></li>
+<li><p>Elementos irmãos têm de ter exactamente a mesma
+indentação.</p></li>
+</ul>
+<h3>Exemplo mínimo: mapa de chave-valor</h3>
+<pre><code class="language-yaml">nome: Pedro
+idade: 57
+profissao: Engenheiro</code></pre>
+<h3>Mapa aninhado</h3>
+<pre><code class="language-yaml">utilizador:
+nome: Pedro
+email: pedro@exemplo.pt
+perfil:
+role: admin
+activo: true</code></pre>
+<h3>Lista simples</h3>
+<pre><code class="language-yaml">tecnologias:
+- python
+- typescript
+- rust</code></pre>
+<h3>Lista de mapas (estrutura mais comum em produção)</h3>
+<pre><code class="language-yaml">servicos:
+- nome: api
+porta: 8000
+replicas: 3
+- nome: worker
+porta: 8001
+replicas: 5</code></pre>
+<h3>Sintaxe de fluxo (inline JSON-like)</h3>
+<p>YAML aceita duas sintaxes para coleções: a sintaxe de bloco (com
+indentação, a habitual) e a sintaxe de fluxo (com chavetas e parênteses
+rectos, idêntica a JSON).</p>
+<pre><code class="language-yaml"># Sintaxe de bloco
+servidor:
+host: localhost
+porta: 5432
+# Sintaxe de fluxo (equivalente)
+servidor: { host: localhost, porta: 5432 }
+# Listas em fluxo
+stack: [react, node, postgres]</code></pre>
+<p>Usa fluxo para colecções curtas. Para qualquer coisa com mais de três
+campos, bloco é mais legível.</p>
+<aside class="callout"><p class="callout-label">Aviso de produção</p><p>Já vi uma falha de deploy em Kubernetes porque alguém indentou um
+campo com 3 espaços num ficheiro indentado a 2. O parser leu o campo
+como filho do nó anterior em vez de irmão, e a definição do container
+ficou sem porta. Configura o editor com ".yaml = 2 espaços, tabs
+convertidos em espaços" e não voltas a ter este problema.</p></aside>
+<h2 class="chapter-heading" id="cap-3">3. Tipos de dados (escalares)</h2>
+<p>Escalar, em YAML, é tudo o que não é colecção: strings, números,
+booleanos, null. O parser tenta adivinhar o tipo a partir do valor — e é
+aqui que começa o sofrimento.</p>
+<h3>Strings</h3>
+<p>Por defeito, qualquer texto sem quoting é tratado como string. Mas há
+excepções: se o valor parecer um número, um booleano ou null, vai ser
+convertido. Para forçar string, usa-se quoting.</p>
+<pre><code class="language-yaml"># String simples (sem quoting)
+nome: Pedro
+# String com aspas duplas (suporta escapes: \n, \t, \")
+descricao: "Linha 1\nLinha 2"
+# String com aspas simples (literal, sem escapes excepto '')
+caminho: 'C:\Users\pedro'
+# String com aspas simples e apóstrofo
+mensagem: 'It''s alive'</code></pre>
+<h3>Números</h3>
+<pre><code class="language-yaml"># Inteiros
+idade: 57
+negativo: -10
+# Notação hexadecimal e octal
+hex: 0xFF # 255
+octal: 0o17 # 15 em YAML 1.2; em YAML 1.1 é 017 (sem 'o')
+# Floats
+preco: 19.99
+notacao: 1.2e3 # 1200.0
+# Infinito e NaN
+maximo: .inf
+minimo: -.inf
+indefinido: .nan</code></pre>
+<h3>Booleanos</h3>
+<p>Em YAML 1.2 (a norma actual), só true e false são booleanos. Em YAML
+1.1, valores como yes, no, on, off, y, n também eram interpretados como
+booleanos. Muitos parsers ainda usam o comportamento 1.1 (incluindo
+PyYAML por defeito). Daí o famoso problema do Noruega — ver Capítulo
+10.</p>
+<pre><code class="language-yaml"># Sempre seguros (YAML 1.2)
+activo: true
+beta: false
+# Risco em parsers 1.1 — convertidos em booleanos
+flag1: yes # vira true
+flag2: no # vira false
+flag3: on # vira true
+flag4: off # vira false
+# Para forçar string em qualquer parser
+codigo_pais: "NO" # senão "NO" pode virar false</code></pre>
+<h3>Null</h3>
+<pre><code class="language-yaml"># Todas estas formas representam null
+explicito: null
+til: ~
+vazio:
+maiusculas: NULL</code></pre>
+<h3>Datas e timestamps</h3>
+<pre><code class="language-yaml"># ISO 8601
+criado_em: 2026-05-16
+expira_em: 2026-12-31T23:59:59Z
+agendado: 2026-05-16T14:30:00+01:00</code></pre>
+<p>Atenção: muitos parsers convertem automaticamente para objectos de
+data nativos da linguagem. Se quiseres tratar como string, faz
+quoting.</p>
+<h2 class="chapter-heading" id="cap-4">4. Coleções: listas e mapas</h2>
+<p>Tudo em YAML acaba em três primitivas: escalares, mapas (chave-valor)
+e sequências (listas). Combinadas, exprimem qualquer estrutura —
+incluindo as mais complexas, como manifests Kubernetes ou pipelines de
+CI.</p>
+<h3>Mapas (mappings)</h3>
+<p>Um mapa é um conjunto de pares chave-valor. As chaves têm de ser
+únicas dentro do mesmo mapa.</p>
+<pre><code class="language-yaml">db:
+host: localhost
+porta: 5432
+utilizador: admin
+senha: "${DB_PASSWORD}"</code></pre>
+<h3>Sequências (lists/arrays)</h3>
+<pre><code class="language-yaml"># Sequência de escalares
+linguagens:
+- portugues
+- ingles
+- frances
+# Sequência de mapas (extremamente comum)
+contactos:
+- nome: Ana
+email: ana@x.pt
+- nome: Sofia
+email: sofia@x.pt</code></pre>
+<h3>Combinações típicas em manifests</h3>
+<pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+name: api
+labels:
+app: api
+tier: backend
+spec:
+replicas: 3
+template:
+spec:
+containers:
+- name: api
+image: registry/api:1.2.3
+ports:
+- containerPort: 8080
+env:
+- name: NODE_ENV
+value: production
+- name: DB_HOST
+valueFrom:
+secretKeyRef:
+name: db-secrets
+key: host</code></pre>
+<p>Repara: o container é um item de uma sequência (-name), e dentro dele
+há outra sequência (env), em que cada item é por sua vez um mapa com
+sub-mapas (valueFrom). É a estrutura típica do ecossistema
+Kubernetes.</p>
+<h2 class="chapter-heading" id="cap-5">5. Strings multi-linha</h2>
+<p>Há duas formas de escrever blocos de texto longos em YAML: literal
+(preserva quebras de linha) e folded (junta linhas com espaços). Cada
+uma aceita modificadores para controlar a forma como as linhas finais
+são tratadas.</p>
+<h3>Estilo literal (|)</h3>
+<pre><code class="language-yaml">script: |
+#!/bin/bash
+set -e
+echo "A iniciar deploy"
+npm run build
+npm run deploy</code></pre>
+<p>A barra vertical preserva as quebras de linha. Útil para scripts
+shell, snippets de código, mensagens com formatação rígida.</p>
+<h3>Estilo folded (&gt;)</h3>
+<pre><code class="language-yaml">descricao: &gt;
+Esta é uma frase
+longa que será
+juntada por espaços.</code></pre>
+<p>O carácter &gt; junta as linhas com espaços. Útil para texto corrido
+onde a quebra de linha é só para legibilidade no ficheiro.</p>
+<h3>Modificadores chomping (-, +)</h3>
+<p>No fim do bloco, podem ficar linhas em branco. O comportamento por
+defeito (clip) mantém uma única newline final. Os modificadores
+controlam isto:</p>
+<ul>
+<li><p>| ou &gt; — clip (default): mantém uma newline final</p></li>
+<li><p>|- ou &gt;- — strip: remove todas as newlines finais</p></li>
+<li><p>|+ ou &gt;+ — keep: mantém todas as newlines finais</p></li>
+</ul>
+<pre><code class="language-yaml"># strip — sem newline no fim
+sem_quebra: |-
+linha unica
+# keep — preserva linhas em branco
+com_quebras: |+
+linha 1
+linha 2</code></pre>
+<h3>Caso prático: scripts em GitHub Actions</h3>
+<pre><code class="language-yaml">- name: Deploy
+run: |
+echo "::group::Pré-condições"
+test -n "$VERCEL_TOKEN" || exit 1
+test -n "$VERCEL_ORG_ID" || exit 1
+echo "::endgroup::"
+echo "::group::Deploy"
+vercel pull --yes --environment=production --token=$VERCEL_TOKEN
+vercel build --prod --token=$VERCEL_TOKEN
+vercel deploy --prebuilt --prod --token=$VERCEL_TOKEN
+echo "::endgroup::"</code></pre>
+<h2 class="chapter-heading" id="cap-6">6. Âncoras, aliases e merge keys</h2>
+<p>YAML tem um sistema interno de reutilização. Defines um valor uma vez
+(âncora) e referencias-o noutros sítios (alias). Isto evita duplicação
+dentro do mesmo ficheiro.</p>
+<h3>Âncora e alias</h3>
+<pre><code class="language-yaml">defaults: &amp;defaults
+timeout: 30
+retries: 3
+log_level: info
+api:
+&lt;&lt;: *defaults
+host: api.example.com
+worker:
+&lt;&lt;: *defaults
+host: worker.example.com
+log_level: debug # sobrepõe-se ao default</code></pre>
+<p>O &amp; cria a âncora chamada "defaults". O * é o alias que aponta
+para ela. O &lt;&lt;: é a merge key — copia todos os campos do mapa
+referenciado para o mapa actual. Campos definidos localmente
+sobrepõem-se.</p>
+<aside class="callout"><p class="callout-label">Limitações</p><p>As âncoras só funcionam dentro do mesmo documento. Não atravessam
+ficheiros. Para reutilização entre ficheiros é preciso usar ferramentas
+externas: Helm (templating), Jsonnet, Kustomize, ou um pré-processador.
+Algumas plataformas (GitHub Actions, por exemplo) ignoram parcialmente
+âncoras YAML.</p></aside>
+<h3>Anti-padrão: âncoras em ficheiros partilhados</h3>
+<p>Usar âncoras muito agressivamente torna o ficheiro denso e difícil de
+seguir. Em equipas grandes, evita-se. Prefere repetição explícita quando
+o ficheiro for editado por várias pessoas, ou usa templating real.</p>
+<h2 class="chapter-heading" id="cap-7">7. Tags e tipos explícitos</h2>
+<p>YAML permite forçar o tipo de um valor através de tags. Sintaxe:
+!!tipo valor. É raramente necessário no dia-a-dia, mas útil em casos
+limite.</p>
+<pre><code class="language-yaml"># Forçar string num valor que parece booleano
+codigo: !!str true
+# Forçar inteiro
+nivel: !!int "5"
+# Forçar tipo binário (base64)
+imagem: !!binary |
+R0lGODdhDQAIAIAAAAAAANn
+Z2SwAAAAADQAIAAACF4SDGQ
+# Tags customizadas (definidas pelo parser)
+geo: !Point
+lat: 41.55
+lng: -8.45</code></pre>
+<p>Em frameworks Python (PyYAML), as tags customizadas podem
+deserializar para classes específicas. Em Kubernetes não se usam (o
+schema é fixo). Em pipelines de AI vês ocasionalmente tags como !Prompt
+ou !ToolCall.</p>
+<h2 class="chapter-heading" id="cap-8">8. Múltiplos documentos por ficheiro</h2>
+<p>Um ficheiro YAML pode conter vários documentos, separados por três
+traços (---). É muito comum em Kubernetes, onde se agrupam várias
+definições no mesmo ficheiro.</p>
+<pre><code class="language-yaml">---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+name: api-config
+data:
+log_level: info
+---
+apiVersion: v1
+kind: Service
+metadata:
+name: api
+spec:
+selector:
+app: api
+ports:
+- port: 80
+targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+name: api
+spec:
+replicas: 2</code></pre>
+<p>Os parsers retornam uma lista de documentos. Em kubectl: kubectl
+apply -f manifest.yaml aplica todos os documentos do ficheiro.</p>
+<p>Para terminar um documento sem começar outro, usa-se três pontos
+(...). Na prática raramente é necessário.</p>
+<h2 class="chapter-heading" id="cap-9">9. YAML 1.1 vs YAML 1.2</h2>
+<p>A versão actual é 1.2, ratificada em 2009 e revista em 2021. Mas
+muitos parsers populares — incluindo o PyYAML por defeito — implementam
+1.1. As diferenças que importam:</p>
+<h4 class="sub-numbered">1. Booleanos</h4>
+<ul>
+<li><p>1.1: true, false, yes, no, on, off, y, n (e maiúsculas) — todos
+booleanos</p></li>
+<li><p>1.2: apenas true e false</p></li>
+</ul>
+<h4 class="sub-numbered">2. Octais</h4>
+<ul>
+<li><p>1.1: 017 é octal (15 decimal)</p></li>
+<li><p>1.2: 017 é o inteiro 17; 0o17 é octal</p></li>
+</ul>
+<h4 class="sub-numbered">3. Sexagesimal</h4>
+<ul>
+<li><p>1.1: 1:30 era reconhecido como 90 (1*60 + 30) — útil para
+tempos</p></li>
+<li><p>1.2: 1:30 é uma string</p></li>
+</ul>
+<aside class="callout"><p class="callout-label">Estratégia segura</p><p>Escreve YAML como se fosse 1.2 estrito. Usa apenas true/false para
+booleanos. Faz quoting de tudo o que possa ser ambíguo. Verifica que
+versão usa a tua biblioteca: em Python, ruamel.yaml suporta 1.2
+nativamente; PyYAML usa 1.1 a menos que indiques o contrário.</p></aside>
+<h2 class="chapter-heading" id="cap-10">10. O problema do Noruega e a coerção de tipos</h2>
+<p>A história é real e tornou-se folclore. Um ficheiro de configuração
+com uma lista de códigos de país tinha NO (Noruega), entre outros. Em
+YAML 1.1, NO é interpretado como booleano false. A aplicação assumia que
+estava a ler strings, ficou a comparar uma string com um booleano, e a
+lógica de regiões partiu silenciosamente. Demorou dias a apanhar.</p>
+<h3>Valores que viram booleanos em parsers 1.1</h3>
+<pre><code class="language-yaml"># Todos estes — sem quoting — ficam booleanos
+chave1: yes
+chave2: Yes
+chave3: YES
+chave4: y
+chave5: Y
+chave6: no
+chave7: No
+chave8: NO
+chave9: on
+chave10: off</code></pre>
+<h3>A defesa</h3>
+<p>Quote sempre que houver dúvida. Não é elegante, mas é seguro.</p>
+<pre><code class="language-yaml">paises:
+- "NO"
+- "DE"
+- "PT"
+# códigos postais (alguns começam com zero)
+cp_1: "01234" # senão fica 1234 inteiro
+# versões com formato numérico ambíguo
+versao: "1.20" # senão fica 1.2 float</code></pre>
+<h3>Outros casos onde a coerção morde</h3>
+<ul>
+<li><p>Strings que parecem datas: 2026-05-16 vira objecto Date. Para
+manter string: "2026-05-16"</p></li>
+<li><p>Strings que parecem inteiros enormes: 1234567890123456789 pode
+ficar truncado em parsers JS por causa do
+Number.MAX_SAFE_INTEGER</p></li>
+<li><p>Strings que começam com zero: 0123 — em 1.1 é octal, em 1.2 é o
+inteiro 123</p></li>
+<li><p>IDs hexadecimais sem prefixo: e7f9 pode ficar como string ou como
+notação científica dependendo do parser</p></li>
+</ul>
+<h2 class="chapter-heading" id="cap-11">11. Indentação: tabs, espaços e BOMs</h2>
+<p>A indentação parte mais ficheiros YAML do que qualquer outra coisa.
+Há três causas dominantes.</p>
+<h4 class="sub-numbered">1. Tabs misturados com espaços</h4>
+<p>A YAML spec proíbe tabs como indentação. Mas alguns editores inserem
+tabs por defeito. O olho não distingue tabs de espaços. O parser
+distingue, e rejeita.</p>
+<aside class="callout"><p class="callout-label">Solução</p><p>Configura o editor: tabs convertidos automaticamente em espaços,
+exibe whitespace visível (.editorconfig + extensões "EditorConfig" e
+"indent-rainbow" no VS Code).</p></aside>
+<h4 class="sub-numbered">2. Indentação inconsistente entre níveis</h4>
+<pre><code class="language-yaml"># Errado — o segundo nível tem 4 espaços, o terceiro tem 3
+servico:
+nome: api
+porta:
+valor: 8080 # 3 espaços a mais — o parser vai queixar-se</code></pre>
+<h4 class="sub-numbered">3. BOM (Byte Order Mark)</h4>
+<p>Ficheiros gravados em UTF-8 with BOM no Windows trazem um carácter
+invisível no início. Alguns parsers tropeçam nele. Outros aceitam. Para
+evitar, grava sempre em UTF-8 sem BOM.</p>
+<h2 class="chapter-heading" id="cap-12">12. Strings ambíguas e quoting defensivo</h2>
+<p>Há uma regra simples: quando em dúvida, faz quoting. Não é desleixo —
+é defesa contra futuros parsers, versões diferentes, ou colegas que vão
+editar o ficheiro daqui a um ano.</p>
+<h3>Casos que merecem quoting sempre</h3>
+<ul>
+<li><p>Códigos de país de duas letras</p></li>
+<li><p>Códigos postais com zero à frente</p></li>
+<li><p>Versões em formato x.y onde y poderia ter zero final (1.10,
+1.20)</p></li>
+<li><p>Passwords, tokens e secrets (mesmo via referência a variável de
+ambiente)</p></li>
+<li><p>Strings com caracteres especiais: dois pontos, virgulas,
+hashtags, pipes, asteriscos</p></li>
+<li><p>Datas que devem ser tratadas como string</p></li>
+</ul>
+<h3>Aspas simples vs duplas</h3>
+<p>Aspas simples: literais, sem interpretação de escapes. Para incluir
+aspa simples, duplicam-se. Usa-se para caminhos com backslashes
+(Windows) e regex.</p>
+<p>Aspas duplas: interpretam escapes (\n, \t, \u00E9). Usa-se para
+strings com Unicode escapado ou que precisem de newlines internas.</p>
+<pre><code class="language-yaml"># Aspas simples — literal
+regex: '^[a-z]+\.txt$'
+windows: 'C:\Users\pedro\app'
+# Aspas duplas — escapes activos
+mensagem: "Linha 1\nLinha 2"
+emoji: "\u2728 lançado"</code></pre>
+<h2 class="chapter-heading" id="cap-13">13. Linters e validação por schema</h2>
+<p>Em projectos a sério, ninguém aceita YAML em produção sem validação
+automática. Há três níveis de defesa.</p>
+<h3>Nível 1: linter sintáctico</h3>
+<p>Valida que o ficheiro é YAML legal. Apanha indentação, tabs, quoting
+partido.</p>
+<pre><code class="language-yaml"># yamllint — Python
+pip install yamllint
+yamllint config.yaml
+# Em CI (.github/workflows/lint.yml)
+- name: YAML lint
+run: |
+pip install yamllint
+yamllint .</code></pre>
+<h3>Nível 2: validação por schema</h3>
+<p>Valida que o conteúdo respeita uma estrutura esperada. Para
+Kubernetes existe kubeconform; para JSON Schema genérico existe ajv
+(Node) ou jsonschema (Python).</p>
+<pre><code class="language-yaml"># Validar manifests Kubernetes contra a versão correcta
+kubeconform -summary -strict deployment.yaml
+# JSON Schema genérico
+ajv validate -s schema.json -d config.yaml</code></pre>
+<h3>Nível 3: validação semântica</h3>
+<p>Valida que o ficheiro faz sentido no contexto. Exemplos: o secret
+referenciado existe? A imagem do container existe no registry? Os
+recursos pedidos cabem no cluster? Aqui entram ferramentas como Conftest
+(políticas OPA), Datree, Polaris.</p>
+<aside class="callout"><p class="callout-label">Setup mínimo recomendado</p><p>No editor: extensão YAML do Red Hat (VS Code) com schema do
+Kubernetes activo. No repositório: pre-commit hook que corre yamllint.
+No CI: kubeconform para manifests Kubernetes. É 30 minutos de
+configuração e poupa horas de debugging.</p></aside>
+<h2 class="chapter-heading" id="cap-14">14. Docker Compose</h2>
+<p>docker-compose.yml é provavelmente o teu primeiro contacto sério com
+YAML. Define os serviços de uma aplicação para desenvolvimento local:
+containers, redes, volumes, variáveis.</p>
+<h3>Estrutura mínima</h3>
+<pre><code class="language-yaml">version: '3.9'
+services:
+api:
+build:
+context: ./api
+dockerfile: Dockerfile
+ports:
+- "8000:8000"
+environment:
+DATABASE_URL: postgres://app:secret@db:5432/app
+depends_on:
+- db
+restart: unless-stopped
+db:
+image: postgres:16-alpine
+environment:
+POSTGRES_USER: app
+POSTGRES_PASSWORD: secret
+POSTGRES_DB: app
+volumes:
+- db-data:/var/lib/postgresql/data
+volumes:
+db-data:</code></pre>
+<h3>Stack realista (Next.js + API + Postgres + Redis)</h3>
+<pre><code class="language-yaml">version: '3.9'
+x-common-env: &amp;common-env
+NODE_ENV: development
+LOG_LEVEL: debug
+services:
+web:
+build: ./web
+ports:
+- "3000:3000"
+environment:
+&lt;&lt;: *common-env
+NEXT_PUBLIC_API_URL: http://localhost:8000
+volumes:
+- ./web:/app
+- /app/node_modules
+depends_on:
+- api
+api:
+build: ./api
+ports:
+- "8000:8000"
+environment:
+&lt;&lt;: *common-env
+DATABASE_URL: postgres://app:secret@db:5432/app
+REDIS_URL: redis://cache:6379
+depends_on:
+db:
+condition: service_healthy
+cache:
+condition: service_started
+db:
+image: postgres:16-alpine
+environment:
+POSTGRES_USER: app
+POSTGRES_PASSWORD: secret
+POSTGRES_DB: app
+volumes:
+- db-data:/var/lib/postgresql/data
+healthcheck:
+test: ["CMD-SHELL", "pg_isready -U app"]
+interval: 5s
+timeout: 5s
+retries: 5
+cache:
+image: redis:7-alpine
+volumes:
+db-data:</code></pre>
+<h3>Padrões úteis</h3>
+<ul>
+<li><p>Healthcheck no Postgres antes de a API arrancar — evita corridas
+em ambientes lentos</p></li>
+<li><p>Âncora x-common-env para variáveis partilhadas (Compose ignora
+chaves com prefixo x-)</p></li>
+<li><p>Volume anónimo /app/node_modules para não sobrepor o módulo do
+container com o do host</p></li>
+<li><p>restart: unless-stopped em vez de always — não reinicia se foi
+parado manualmente</p></li>
+</ul>
+<h2 class="chapter-heading" id="cap-15">15. Kubernetes manifests</h2>
+<p>Kubernetes vive de YAML. Cada recurso (Deployment, Service, Ingress,
+ConfigMap, Secret, etc.) é um documento. A estrutura é sempre a mesma:
+apiVersion, kind, metadata, spec.</p>
+<h3>Deployment + Service + Ingress</h3>
+<pre><code class="language-yaml">---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+name: api
+labels:
+app: api
+spec:
+replicas: 3
+selector:
+matchLabels:
+app: api
+template:
+metadata:
+labels:
+app: api
+spec:
+containers:
+- name: api
+image: registry.example.com/api:1.2.3
+ports:
+- containerPort: 8080
+env:
+- name: NODE_ENV
+value: production
+- name: DB_URL
+valueFrom:
+secretKeyRef:
+name: api-secrets
+key: db-url
+resources:
+requests:
+cpu: "100m"
+memory: "128Mi"
+limits:
+cpu: "500m"
+memory: "512Mi"
+livenessProbe:
+httpGet:
+path: /health
+port: 8080
+initialDelaySeconds: 10
+periodSeconds: 30
+readinessProbe:
+httpGet:
+path: /ready
+port: 8080
+initialDelaySeconds: 5
+periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+name: api
+spec:
+type: ClusterIP
+selector:
+app: api
+ports:
+- port: 80
+targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+name: api
+annotations:
+cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+tls:
+- hosts:
+- api.example.com
+secretName: api-tls
+rules:
+- host: api.example.com
+http:
+paths:
+- path: /
+pathType: Prefix
+backend:
+service:
+name: api
+port:
+number: 80</code></pre>
+<aside class="callout"><p class="callout-label">Pitfalls de Kubernetes</p><p>CPU em "m" significa milicpus (100m = 0.1 vcpu). Memória aceita Mi/Gi
+(binário) e M/G (decimal) — usa sempre os binários para previsibilidade.
+Os matchLabels do selector têm de bater com os labels do template, senão
+o Deployment não encontra os pods que cria.</p></aside>
+<h3>ConfigMap e Secret</h3>
+<pre><code class="language-yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+name: api-config
+data:
+log_level: info
+feature_flags: |
+new_checkout: true
+legacy_auth: false
+---
+apiVersion: v1
+kind: Secret
+metadata:
+name: api-secrets
+type: Opaque
+stringData:
+db-url: "postgres://app:secret@db:5432/app"
+jwt-secret: "very-secret-key"</code></pre>
+<p>stringData aceita valores em texto-claro (que o Kubernetes codifica
+em base64 internamente). É mais legível que data: que exige base64
+pré-codificado. Em produção, nunca commit Secrets em texto-claro — usa
+Sealed Secrets, SOPS, ou um gestor externo (Vault, AWS Secrets
+Manager).</p>
+<h2 class="chapter-heading" id="cap-16">16. Helm e templating</h2>
+<p>Helm é um gestor de pacotes para Kubernetes. Permite parametrizar
+manifests através de templates Go embebidos no YAML. É a solução padrão
+da indústria para distribuir aplicações Kubernetes complexas.</p>
+<h3>Estrutura de um chart</h3>
+<pre><code class="language-yaml">my-app/
+├── Chart.yaml # metadados do chart
+├── values.yaml # valores por defeito
+├── values.prod.yaml # overrides para produção
+└── templates/
+├── deployment.yaml
+├── service.yaml
+└── ingress.yaml</code></pre>
+<h3>Chart.yaml</h3>
+<pre><code class="language-yaml">apiVersion: v2
+name: my-app
+description: SaaS multi-tenant
+version: 1.0.0 # versão do chart
+appVersion: "2.3.1" # versão da app
+dependencies:
+- name: postgresql
+version: "12.x.x"
+repository: https://charts.bitnami.com/bitnami</code></pre>
+<h3>values.yaml</h3>
+<pre><code class="language-yaml">replicaCount: 2
+image:
+repository: registry.example.com/api
+tag: "1.2.3"
+pullPolicy: IfNotPresent
+service:
+type: ClusterIP
+port: 80
+ingress:
+enabled: true
+hostname: api.example.com
+tls: true
+resources:
+requests:
+cpu: 100m
+memory: 128Mi
+limits:
+cpu: 500m
+memory: 512Mi
+postgresql:
+enabled: true
+auth:
+username: app
+database: app</code></pre>
+<h3>templates/deployment.yaml</h3>
+<pre><code class="language-yaml">apiVersion: apps/v1
+kind: Deployment
+metadata:
+name: {{ include "my-app.fullname" . }}
+labels:
+{{- include "my-app.labels" . | nindent 4 }}
+spec:
+replicas: {{ .Values.replicaCount }}
+selector:
+matchLabels:
+{{- include "my-app.selectorLabels" . | nindent 6 }}
+template:
+metadata:
+labels:
+{{- include "my-app.selectorLabels" . | nindent 8 }}
+spec:
+containers:
+- name: api
+image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+imagePullPolicy: {{ .Values.image.pullPolicy }}
+ports:
+- containerPort: 8080
+resources:
+{{- toYaml .Values.resources | nindent 12 }}</code></pre>
+<aside class="callout"><p class="callout-label">Helm não é YAML puro</p><p>O ficheiro tem sintaxe Go template (chavetas duplas, pipes, ifs). Não
+passa num linter YAML antes de ser renderizado. Para validar: helm
+template . | yamllint -. Para verificar antes de instalar: helm lint
+.</p></aside>
+<h2 class="chapter-heading" id="cap-17">17. GitHub Actions</h2>
+<p>Pipelines de CI/CD no GitHub. O ficheiro vive em
+.github/workflows/&lt;nome&gt;.yml. Cada workflow tem triggers (on:),
+jobs, e steps dentro de cada job.</p>
+<h3>Workflow base: build, test, deploy</h3>
+<pre><code class="language-yaml">name: CI/CD
+on:
+push:
+branches: [main]
+pull_request:
+branches: [main]
+env:
+NODE_VERSION: '20'
+jobs:
+test:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- name: Setup Node
+uses: actions/setup-node@v4
+with:
+node-version: ${{ env.NODE_VERSION }}
+cache: 'npm'
+- name: Install
+run: npm ci
+- name: Lint
+run: npm run lint
+- name: Test
+run: npm test -- --coverage
+- name: Upload coverage
+uses: codecov/codecov-action@v4
+with:
+token: ${{ secrets.CODECOV_TOKEN }}
+build:
+needs: test
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-node@v4
+with:
+node-version: ${{ env.NODE_VERSION }}
+cache: 'npm'
+- run: npm ci
+- run: npm run build
+- uses: actions/upload-artifact@v4
+with:
+name: build-output
+path: dist/
+deploy:
+needs: build
+if: github.ref == 'refs/heads/main'
+runs-on: ubuntu-latest
+environment: production
+steps:
+- uses: actions/checkout@v4
+- uses: actions/download-artifact@v4
+with:
+name: build-output
+path: dist/
+- name: Deploy to Vercel
+run: |
+npm i -g vercel
+vercel pull --yes --environment=production --token=${{
+secrets.VERCEL_TOKEN }}
+vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN
+}}</code></pre>
+<h3>Matrix builds (paralelismo)</h3>
+<pre><code class="language-yaml">jobs:
+test:
+runs-on: ${{ matrix.os }}
+strategy:
+fail-fast: false
+matrix:
+os: [ubuntu-latest, windows-latest, macos-latest]
+node: [18, 20, 22]
+exclude:
+- os: windows-latest
+node: 18
+steps:
+- uses: actions/checkout@v4
+- uses: actions/setup-node@v4
+with:
+node-version: ${{ matrix.node }}
+- run: npm ci &amp;&amp; npm test</code></pre>
+<h3>Reusable workflows</h3>
+<p>Para evitar duplicação entre repositórios, define um workflow
+reutilizável e chama-o de vários sítios.</p>
+<pre><code class="language-yaml"># .github/workflows/reusable-deploy.yml
+on:
+workflow_call:
+inputs:
+environment:
+required: true
+type: string
+secrets:
+vercel_token:
+required: true
+jobs:
+deploy:
+runs-on: ubuntu-latest
+environment: ${{ inputs.environment }}
+steps:
+- uses: actions/checkout@v4
+- run: vercel deploy --token=${{ secrets.vercel_token }}
+# .github/workflows/main.yml — chama o reutilizável
+jobs:
+staging:
+uses: ./.github/workflows/reusable-deploy.yml
+with:
+environment: staging
+secrets:
+vercel_token: ${{ secrets.VERCEL_TOKEN }}</code></pre>
+<aside class="callout"><p class="callout-label">Aviso de segurança</p><p>Nunca uses ${{ github.event.pull_request.head.ref }} ou outros inputs
+do utilizador directamente em scripts shell sem sanitizar. É vector
+clássico de script injection. Usa env: e referencia através da variável
+de ambiente.</p></aside>
+<h2 class="chapter-heading" id="cap-18">18. GitLab CI</h2>
+<p>O equivalente no GitLab. Ficheiro: .gitlab-ci.yml na raiz do
+repositório. Estrutura semelhante mas com vocabulário próprio (stages,
+jobs, rules).</p>
+<pre><code class="language-yaml">stages:
+- test
+- build
+- deploy
+variables:
+NODE_VERSION: "20"
+.node_template: &amp;node_template
+image: node:${NODE_VERSION}-alpine
+cache:
+paths:
+- node_modules/
+test:
+&lt;&lt;: *node_template
+stage: test
+script:
+- npm ci
+- npm test
+build:
+&lt;&lt;: *node_template
+stage: build
+script:
+- npm ci
+- npm run build
+artifacts:
+paths:
+- dist/
+expire_in: 1 day
+deploy:
+stage: deploy
+rules:
+- if: $CI_COMMIT_BRANCH == "main"
+script:
+- apk add curl
+- curl -X POST $DEPLOY_WEBHOOK -d "ref=$CI_COMMIT_SHA"
+environment:
+name: production
+url: https://app.example.com</code></pre>
+<h2 class="chapter-heading" id="cap-19">19. Vercel e plataformas serverless</h2>
+<p>Vercel suporta um vercel.json (JSON) ou usa convenção do framework.
+Para casos avançados — middleware, headers, redirects — o ficheiro é
+praticamente obrigatório.</p>
+<pre><code class="language-yaml">{
+"version": 2,
+"buildCommand": "next build",
+"framework": "nextjs",
+"regions": ["lhr1"],
+"functions": {
+"api/**/*.ts": {
+"memory": 1024,
+"maxDuration": 30
+}
+},
+"headers": [
+{
+"source": "/(.*)",
+"headers": [
+{ "key": "X-Frame-Options", "value": "DENY" },
+{ "key": "X-Content-Type-Options", "value": "nosniff" },
+{ "key": "Referrer-Policy", "value":
+"strict-origin-when-cross-origin" }
+]
+}
+],
+"rewrites": [
+{ "source": "/api/proxy/:path*", "destination":
+"https://backend.example.com/:path*" }
+]
+}</code></pre>
+<h3>Serverless Framework (YAML puro)</h3>
+<pre><code class="language-yaml">service: my-api
+frameworkVersion: '3'
+provider:
+name: aws
+runtime: nodejs20.x
+region: eu-west-1
+environment:
+DB_URL: ${env:DB_URL}
+iam:
+role:
+statements:
+- Effect: Allow
+Action:
+- dynamodb:Query
+- dynamodb:PutItem
+Resource: arn:aws:dynamodb:*:*:table/users
+functions:
+api:
+handler: src/handler.main
+events:
+- httpApi:
+path: /{proxy+}
+method: ANY
+timeout: 30
+memorySize: 1024
+plugins:
+- serverless-esbuild
+- serverless-offline</code></pre>
+<h2 class="chapter-heading" id="cap-20">20. Claude Code e AGENTS.md</h2>
+<p>Claude Code é a ferramenta de programação assistida da Anthropic —
+corre no terminal, lê o repositório, executa tarefas. A configuração
+principal vive em ficheiros markdown na raiz do repositório, mas há
+configuração YAML/JSON associada a MCP servers e a comportamentos do
+agente.</p>
+<h3>Estrutura típica num repositório</h3>
+<pre><code class="language-yaml">projeto/
+├── AGENTS.md # instruções gerais para qualquer agente AI
+├── CLAUDE.md # instruções específicas para o Claude Code
+├── GEMINI.md # instruções específicas para o Gemini CLI
+├── .claude/
+│ ├── settings.json # configuração do Claude Code
+│ └── commands/ # slash commands personalizados
+└── .mcp.json # MCP servers (JSON, não YAML)</code></pre>
+<h3>.claude/settings.json (configuração do agente)</h3>
+<pre><code class="language-yaml">{
+"permissions": {
+"allow": [
+"Bash(npm:*)",
+"Bash(git:*)",
+"Edit",
+"Read"
+],
+"deny": [
+"Bash(rm -rf:*)",
+"Bash(sudo:*)"
+]
+},
+"env": {
+"NODE_ENV": "development"
+}
+}</code></pre>
+<h3>Variante em YAML para sistemas que aceitam ambos</h3>
+<pre><code class="language-yaml">agent:
+name: claude-code
+permissions:
+allow:
+- Bash(npm:*)
+- Bash(git:*)
+- Edit
+- Read
+deny:
+- Bash(rm -rf:*)
+- Bash(sudo:*)
+env:
+NODE_ENV: development
+hooks:
+pre_commit: npm run lint
+post_edit: npm run typecheck</code></pre>
+<h2 class="chapter-heading" id="cap-21">21. MCP servers (config)</h2>
+<p>MCP — Model Context Protocol — é o protocolo padrão para expor
+ferramentas e dados a modelos de linguagem. Cada servidor MCP corre como
+processo independente e expõe ferramentas (tools), recursos (resources)
+e prompts. A configuração diz ao cliente AI quais servidores
+arrancar.</p>
+<h3>Configuração típica (.mcp.json)</h3>
+<pre><code class="language-yaml">{
+"mcpServers": {
+"filesystem": {
+"command": "npx",
+"args": ["-y", "@modelcontextprotocol/server-filesystem",
+"/workspace"]
+},
+"github": {
+"command": "npx",
+"args": ["-y", "@modelcontextprotocol/server-github"],
+"env": {
+"GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+}
+},
+"postgres": {
+"command": "npx",
+"args": ["-y", "@modelcontextprotocol/server-postgres"],
+"env": {
+"POSTGRES_CONNECTION_STRING": "${DATABASE_URL}"
+}
+}
+}
+}</code></pre>
+<h3>Equivalente em YAML (para frameworks que preferem)</h3>
+<pre><code class="language-yaml">mcp_servers:
+filesystem:
+command: npx
+args:
+- "-y"
+- "@modelcontextprotocol/server-filesystem"
+- "/workspace"
+github:
+command: npx
+args:
+- "-y"
+- "@modelcontextprotocol/server-github"
+env:
+GITHUB_PERSONAL_ACCESS_TOKEN: ${GITHUB_TOKEN}
+postgres:
+command: npx
+args:
+- "-y"
+- "@modelcontextprotocol/server-postgres"
+env:
+POSTGRES_CONNECTION_STRING: ${DATABASE_URL}</code></pre>
+<aside class="callout"><p class="callout-label">Nota prática</p><p>A maioria dos clientes MCP actuais (Claude Desktop, Claude Code) usa
+JSON. Em frameworks de agentes mais novos (Mastra, Vercel AI SDK
+helpers) começa a aparecer suporte YAML. Para portabilidade entre ambos,
+mantém o ficheiro JSON canónico e converte com yq se precisares de
+YAML.</p></aside>
+<h2 class="chapter-heading" id="cap-22">22. Prompts estruturados</h2>
+<p>Prompts grandes — para agentes complexos — beneficiam de estrutura.
+YAML é excelente para separar o sistema (papel, regras, ferramentas) do
+utilizador (input variável). Frameworks como LangChain, Haystack e
+PromptLayer suportam carregar prompts YAML.</p>
+<h3>Template de prompt</h3>
+<pre><code class="language-yaml">name: technical-reviewer
+description: Revê pull requests focando-se em segurança, performance
+e legibilidade.
+model:
+provider: anthropic
+name: claude-sonnet-4
+temperature: 0.2
+max_tokens: 4096
+system: |
+És um revisor técnico sénior. Avalias pull requests com foco em:
+1. Segurança: injecção, autenticação, secrets em código, dependências
+vulneráveis
+2. Performance: complexidade algorítmica, N+1 queries, leaks de
+memória
+3. Legibilidade: nomes, separação de responsabilidades, complexidade
+ciclomática
+Para cada problema, devolves:
+- severidade: critical | high | medium | low
+- localizacao: ficheiro + linha
+- explicacao: 2-3 frases
+- sugestao: snippet de código corrigido
+user: |
+Revê o seguinte diff:
+```diff
+{{diff}}
+```
+Contexto adicional: {{context}}
+output_format:
+type: json_schema
+schema:
+type: object
+properties:
+issues:
+type: array
+items:
+type: object
+properties:
+severity: { type: string, enum: [critical, high, medium, low] }
+file: { type: string }
+line: { type: integer }
+explanation: { type: string }
+suggestion: { type: string }</code></pre>
+<h2 class="chapter-heading" id="cap-23">23. Pipelines RAG</h2>
+<p>RAG — Retrieval-Augmented Generation — é o padrão dominante para
+aplicações AI com dados próprios. O pipeline tem fases bem definidas:
+ingestão, chunking, embedding, indexação, retrieval, geração. YAML
+organiza esta orquestração.</p>
+<h3>Pipeline declarativo</h3>
+<pre><code class="language-yaml">pipeline:
+name: wine-estate-knowledge
+sources:
+- type: pdf
+path: ./docs/vinificacao/*.pdf
+metadata:
+domain: vinificacao
+idioma: pt
+- type: markdown
+path: ./docs/historia/*.md
+metadata:
+domain: historia
+idioma: pt
+- type: web
+urls:
+- https://www.solardasboucas.com
+- https://www.solardasboucas.com/vinhos
+crawl_depth: 2
+preprocess:
+clean_html: true
+remove_boilerplate: true
+detect_language: true
+chunking:
+strategy: recursive
+chunk_size: 800
+chunk_overlap: 100
+separators: ["\n\n", "\n", ". ", " "]
+embeddings:
+provider: voyage
+model: voyage-3
+dimensions: 1024
+batch_size: 64
+vector_store:
+provider: pinecone
+index: wine-estate
+namespace: production
+metric: cosine
+retrieval:
+top_k: 8
+rerank:
+provider: cohere
+model: rerank-multilingual-v3.0
+top_n: 4
+generation:
+provider: anthropic
+model: claude-sonnet-4
+temperature: 0.3
+system_prompt_file: ./prompts/wine-assistant.md</code></pre>
+<h2 class="chapter-heading" id="cap-24">24. Multi-agent orchestration</h2>
+<p>Sistemas multi-agente coordenam vários agentes especializados. YAML
+descreve o grafo: quem fala com quem, em que ordem, com que ferramentas.
+Vê isto cada vez mais em CrewAI, AutoGen, LangGraph.</p>
+<pre><code class="language-yaml">crew:
+name: marketing-launch
+process: sequential # sequential | hierarchical
+agents:
+- id: researcher
+role: "Investigador de mercado"
+goal: "Identificar tendências e concorrentes relevantes"
+backstory: |
+15 anos de experiência em consultoria estratégica.
+Especialista em mercado de luxo e indústria do vinho.
+tools:
+- web_search
+- news_api
+llm: claude-sonnet-4
+- id: copywriter
+role: "Copywriter senior"
+goal: "Produzir copy editorial em PT-PT que respeite o tom da
+marca"
+backstory: |
+Escreve para marcas de luxo e patrimoniais.
+Domina a estética editorial portuguesa.
+tools:
+- read_brand_guidelines
+llm: claude-opus-4
+- id: designer
+role: "Director de arte"
+goal: "Definir direcção visual coerente"
+tools:
+- image_generation
+- mood_board
+llm: claude-sonnet-4
+tasks:
+- id: research
+agent: researcher
+description: |
+Analisa o mercado de vinho verde premium em 2026.
+Identifica 5 concorrentes directos e 3 tendências.
+expected_output: relatório markdown 800-1200 palavras
+- id: copy
+agent: copywriter
+depends_on: [research]
+description: |
+Com base no relatório, escreve press release para lançamento
+da colheita 2025. Tom editorial, 350-450 palavras.
+expected_output: press_release.md
+- id: direction
+agent: designer
+depends_on: [copy]
+description: |
+Com base no press release, define mood board e palette
+para campanha de lançamento.
+expected_output: campaign_brief.md + mood_board.png</code></pre>
+<h2 class="chapter-heading" id="cap-25">25. Secrets e variáveis de ambiente</h2>
+<p>Regra zero: secrets nunca em texto-claro no Git. Nem em
+desenvolvimento, nem em produção. O custo de uma fuga supera de longe o
+esforço de gerir secrets correctamente.</p>
+<h3>Padrão básico: .env + referência</h3>
+<pre><code class="language-yaml"># docker-compose.yml — referência sem revelar
+services:
+api:
+environment:
+DATABASE_URL: ${DATABASE_URL}
+JWT_SECRET: ${JWT_SECRET}
+env_file:
+- .env
+# .env (no .gitignore, NÃO commitar)
+DATABASE_URL=postgres://app:s3cret@localhost:5432/app
+JWT_SECRET=very-long-random-string</code></pre>
+<h3>Em Kubernetes: Sealed Secrets</h3>
+<p>Os Sealed Secrets são encriptados com a chave pública do cluster — só
+esse cluster os consegue decifrar. Podem ser commitados em Git.</p>
+<pre><code class="language-yaml">apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+name: api-secrets
+namespace: production
+spec:
+encryptedData:
+db-url: AgBxxxxx... # encriptado, não legível
+jwt-secret: AgByyyyy...</code></pre>
+<h3>SOPS — alternativa para configs YAML completos</h3>
+<p>SOPS encripta seletivamente valores num ficheiro YAML, deixando as
+chaves visíveis. Excelente para ficheiros mistos onde só alguns campos
+são secret.</p>
+<pre><code class="language-yaml"># config.enc.yaml — committado em Git
+database:
+host: db.example.com
+port: 5432
+password: ENC[AES256_GCM,data:xyz123,...] # encriptado
+features:
+new_checkout: true # texto-claro</code></pre>
+<aside class="callout"><p class="callout-label">Estratégia recomendada por ambiente</p><p>Dev: .env + .gitignore (cada developer com o seu).
+Staging/Production: Sealed Secrets (Kubernetes) ou Vault/AWS Secrets
+Manager. CI/CD: secrets do próprio sistema (GitHub Secrets, GitLab CI
+variables). Nunca, em circunstância alguma, secrets no histórico de Git
+— se acontecer, rotaciona imediatamente.</p></aside>
+<h2 class="chapter-heading" id="cap-26">26. Separação de ambientes</h2>
+<p>Três ambientes mínimo: development (local), staging (réplica de
+produção mais pequena, para validação), production. Cada um com a sua
+configuração.</p>
+<h3>Padrão Helm: values por ambiente</h3>
+<pre><code class="language-yaml"># values.yaml (defaults)
+replicaCount: 1
+resources:
+requests: { cpu: 100m, memory: 128Mi }
+limits: { cpu: 500m, memory: 512Mi }
+# values.staging.yaml (overrides)
+replicaCount: 2
+ingress:
+hostname: api-staging.example.com
+# values.prod.yaml (overrides)
+replicaCount: 5
+resources:
+requests: { cpu: 250m, memory: 256Mi }
+limits: { cpu: 1000m, memory: 1Gi }
+ingress:
+hostname: api.example.com
+# Comando de deploy
+helm upgrade api ./chart -f values.yaml -f values.prod.yaml</code></pre>
+<h3>Padrão Kustomize: overlays</h3>
+<pre><code class="language-yaml">kustomize/
+├── base/
+│ ├── deployment.yaml
+│ ├── service.yaml
+│ └── kustomization.yaml
+└── overlays/
+├── staging/
+│ ├── kustomization.yaml
+│ └── replica-patch.yaml
+└── production/
+├── kustomization.yaml
+└── replica-patch.yaml
+# base/kustomization.yaml
+resources:
+- deployment.yaml
+- service.yaml
+# overlays/production/kustomization.yaml
+resources:
+- ../../base
+patchesStrategicMerge:
+- replica-patch.yaml
+namespace: production</code></pre>
+<h2 class="chapter-heading" id="cap-27">27. Boas práticas de revisão</h2>
+<p>YAML é tão fácil de escrever quanto difícil de rever. As alterações
+parecem inocentes — um espaço a mais, uma chave renomeada — e podem ter
+impacto desproporcional. Algumas regras práticas que poupam dores de
+cabeça em code review.</p>
+<h3>Estrutura</h3>
+<ul>
+<li><p>Ficheiros pequenos. Se ultrapassam 200 linhas, considera
+dividir.</p></li>
+<li><p>Ordem consistente entre ficheiros do mesmo tipo. Em manifests
+Kubernetes: apiVersion, kind, metadata, spec, sempre nesta
+ordem.</p></li>
+<li><p>Comentários para explicar o porquê, não o quê. # incrementado
+para 3 replicas porque o pico de carga é à hora de almoço — útil. #
+replicas: 3 — inútil.</p></li>
+</ul>
+<h3>Conteúdo</h3>
+<ul>
+<li><p>Sem valores hardcoded em ficheiros de configuração. Tudo o que
+muda entre ambientes vai para variáveis ou values files.</p></li>
+<li><p>Quoting defensivo para qualquer valor que possa ser interpretado
+de forma ambígua.</p></li>
+<li><p>Recursos sempre definidos em Kubernetes (requests e limits). Sem
+isto, o scheduler não consegue tomar decisões boas.</p></li>
+<li><p>Healthchecks sempre definidos. Liveness e readiness probes
+distintas — um pod pode estar vivo mas ainda não pronto a receber
+tráfego.</p></li>
+</ul>
+<h3>Pipeline</h3>
+<ul>
+<li><p>Pre-commit hook com yamllint. Falha rápido, em local, não no
+CI.</p></li>
+<li><p>Validação contra schema no CI antes de merge.</p></li>
+<li><p>Dry-run em staging antes de production. kubectl apply
+--dry-run=server mostra o que iria acontecer sem efetivar.</p></li>
+<li><p>Diff visual entre versões antes de aprovar. Em Kubernetes:
+kubectl diff -f manifest.yaml.</p></li>
+</ul>
+<h2 class="chapter-heading" id="cap-28">28. Cheatsheet final</h2>
+<h3>Sintaxe essencial</h3>
+<pre><code class="language-yaml"># Escalares
+texto: Pedro # string sem quoting
+numero: 42 # int
+preco: 19.99 # float
+verdadeiro: true # bool (YAML 1.2)
+vazio: null # null
+# Quoting
+seguro: "NO" # força string
+caminho: 'C:\Users\app' # literal, sem escapes
+com_escape: "linha\nlinha" # interpreta escapes
+# Mapa
+config:
+host: localhost
+porta: 5432
+# Lista
+tags:
+- dev
+- api
+- latest
+# Lista de mapas
+servicos:
+- nome: api
+porta: 8000
+- nome: worker
+porta: 8001
+# Multi-linha literal
+script: |
+echo "linha 1"
+echo "linha 2"
+# Multi-linha folded
+descricao: &gt;
+Estas linhas
+vão ser juntadas
+por espaços.
+# Âncora e alias
+defaults: &amp;defaults
+timeout: 30
+retries: 3
+api:
+&lt;&lt;: *defaults
+host: api.example.com
+# Multi-documento
+---
+documento: 1
+---
+documento: 2</code></pre>
+<h3>Comandos úteis</h3>
+<pre><code class="language-yaml"># Validar sintaxe
+yamllint config.yaml
+# Validar contra schema Kubernetes
+kubeconform -strict deployment.yaml
+# Converter YAML &lt;-&gt; JSON
+yq -o=json config.yaml &gt; config.json
+yq -P config.json &gt; config.yaml
+# Extrair um valor
+yq '.services.api.image' docker-compose.yml
+# Modificar in-place
+yq -i '.replicaCount = 5' values.yaml
+# Helm: renderizar template
+helm template . -f values.prod.yaml
+# Kubernetes: dry-run
+kubectl apply -f manifest.yaml --dry-run=server
+# Docker Compose: validar
+docker compose config</code></pre>
+<h3>Editor (VS Code)</h3>
+<ul>
+<li><p>Extensão "YAML" (Red Hat) — autocompletion, validação contra
+schemas remotos</p></li>
+<li><p>Extensão "EditorConfig for VS Code" — força tabs em espaços, line
+endings consistentes</p></li>
+<li><p>Extensão "Indent Rainbow" — coloriza níveis de indentação, apanha
+inconsistências visualmente</p></li>
+<li><p>.editorconfig na raiz do repositório com: indent_style = space,
+indent_size = 2, charset = utf-8</p></li>
+</ul>
+<h3>Erros mais comuns e como evitar</h3>
+<table class="data-table">
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 66%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Erro</strong></th>
+<th><strong>Solução</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tabs misturados com espaços</td>
+<td>Configurar editor para converter tabs em espaços; .editorconfig no
+repositório.</td>
+</tr>
+<tr class="even">
+<td>NO interpretado como booleano</td>
+<td>Quoting: "NO". Validar com schema.</td>
+</tr>
+<tr class="odd">
+<td>Indentação inconsistente</td>
+<td>Linter yamllint no pre-commit; extensão indent-rainbow.</td>
+</tr>
+<tr class="even">
+<td>Versão 1.20 vira 1.2</td>
+<td>Quoting: "1.20".</td>
+</tr>
+<tr class="odd">
+<td>Secret commitado em texto-claro</td>
+<td>Pre-commit hook git-secrets / gitleaks; rotacionar imediatamente se
+acontecer.</td>
+</tr>
+<tr class="even">
+<td>Âncora não funciona</td>
+<td>Verificar que parser suporta âncoras (GitHub Actions tem
+limitações).</td>
+</tr>
+<tr class="odd">
+<td>Ficheiro com BOM rejeitado</td>
+<td>Gravar em UTF-8 sem BOM.</td>
+</tr>
+<tr class="even">
+<td>kubectl apply silencioso mas sem efeito</td>
+<td>Verificar matchLabels do selector vs labels do template.</td>
+</tr>
+</tbody>
+</table>
+<h2 class="chapter-heading special" id="epilogo">Epílogo</h2>
+<p>YAML não é difícil. É traiçoeiro. A diferença está em onde se gasta o
+esforço — quem investe meia hora a configurar o editor, o linter e o
+pre-commit hook, deixa de gastar horas a perseguir erros invisíveis.</p>
+<p>A pergunta certa, daqui a um ano, não é "sei YAML?". É "o meu
+pipeline rejeita YAML mau antes que ele chegue a produção?". Se sim,
+está feito. Se não, este manual fica aqui à mão.</p>
+<p>Bom trabalho.</p>
+<p><em>Pedro Vieira Pinto</em></p>
+<p><em>Maio de 2026</em></p>
+
+</main>
+
+<!-- ================ COLOPHON ================ -->
+<footer class="colophon">
+  <p class="signature">Pedro Vieira Pinto · Maio de 2026</p>
+  <p>Manual escrito em português europeu (PT-PT).</p>
+  <p>Composto com Fraunces, Inter e JetBrains Mono.</p>
+  <p style="margin-top:1rem;">
+    <a href="https://github.com/pedropdvp/manual_YAML" target="_blank" rel="noopener">Código fonte no GitHub</a>
+    &nbsp;·&nbsp;
+    <a href="Manual_YAML.docx" download>Descarregar versão .docx</a>
+  </p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+// Reading progress bar
+const progress = document.getElementById('progress');
+const toTop = document.getElementById('toTop');
+function updateProgress() {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = h > 0 ? (window.scrollY / h) * 100 : 0;
+  progress.style.width = p + '%';
+  if (window.scrollY > 600) toTop.classList.add('visible');
+  else toTop.classList.remove('visible');
+}
+window.addEventListener('scroll', updateProgress, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+updateProgress();
+</script>
+
+</body>
+</html>
